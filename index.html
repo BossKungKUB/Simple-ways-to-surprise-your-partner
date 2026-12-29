@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 1. แก้ชื่อแท็บเว็บด้านบน -->
+    <title>Happy New Year | To [ใส่ชื่อแฟนของคุณ]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mali:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- ชื่อไฟล์ CSS (ถ้าเปลี่ยนชื่อไฟล์ CSS ให้แก้ตรงนี้ให้ตรงกัน) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         หน้าแรก: ซองจดหมายก่อนเข้าเว็บ
+         ========================================== -->
+    <div id="envelope-screen">
+        <div class="envelope-card">
+            <div class="envelope-icon">💌</div>
+            <!-- 2. แก้ข้อความหน้าซองจดหมาย -->
+            <h2 class="envelope-title">[ใส่หัวข้อหน้าซอง เช่น มีจดหมายถึงที่รัก]</h2>
+            <p class="envelope-sub">[ใส่คำถามหน้าซอง เช่น อยากเปิดอ่านไหมคะ?]</p>
+            <div class="envelope-buttons">
+                <button id="btn-open">เปิด</button>
+                <button id="btn-no">ไม่เปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         หน้าหลัก: การ์ดอวยพรและรูปซ้าย-ขวา
+         ========================================== -->
+    <div id="main-content" class="main-layout">
+
+        <!-- รูปฝั่งซ้าย (กดเพื่อเปิดแกลเลอรีรูปคู่) -->
+        <div class="photo-frame photo-left" onclick="openGallery('couple')">
+            <!-- 3. ใส่ชื่อไฟล์รูปหลักฝั่งซ้าย เช่น A.png -->
+            <img src="[ใส่รูปคู่หลัก.png]" alt="Couple Photo">
+            <p class="photo-caption">รูปคู่ที่ชอบ (กดดูเพิ่ม)</p>
+        </div>
+
+        <!-- กล่องข้อความตรงกลาง -->
+        <div class="wrapper">
+            <!-- 4. แก้หัวข้อใหญ่ด้านบน -->
+            <h1 id="main-title">Happy New Year 2027 นะคะ [ใส่ชื่อแฟนของคุณ]</h1>
+
+            <div class="content-box">
+                <!-- 5. แก้ข้อความกล่องบน -->
+                <h2>[ใส่หัวข้อกล่องแรก เช่น ขอบคุณที่อยู่ด้วยกันมาตลอดปีนี้นะ]</h2>
+                <p class="intro-text">
+                    [ใส่ข้อความบอกรักหรือความรู้สึกของคุณตรงนี้]
+                </p>
+                <p>
+                    Always you. Happy New Year, my love.
+                </p>
+            </div>
+
+            <div class="content-box wish-card">
+                <!-- 6. แก้คำสัญญา/คำอวยพรกล่องล่าง -->
+                <h3>คำสัญญาสำหรับปีใหม่นี้</h3>
+                <ul>
+                    <li>[ใส่คำสัญญาข้อที่ 1]</li>
+                    <li>[ใส่คำสัญญาข้อที่ 2]</li>
+                    <li>[ใส่คำสัญญาข้อที่ 3]</li>
+                    <li>[ใส่คำสัญญาข้อที่ 4]</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- รูปฝั่งขวา (กดเพื่อเปิดแกลเลอรีรูปเดี่ยว) -->
+        <div class="photo-frame photo-right" onclick="openGallery('solo')">
+            <!-- 7. ใส่ชื่อไฟล์รูปหลักฝั่งขวา เช่น B.jpg -->
+            <img src="[ใส่รูปเดี่ยวหลัก.jpg]" alt="Solo Photo">
+            <p class="photo-caption">Happy New Year (กดดูเพิ่ม)</p>
+        </div>
+    </div>
+
+    <!-- หน้าต่างแกลเลอรีรูปภาพ (ไม่ต้องแก้) -->
+    <div id="gallery-modal" class="gallery-modal" onclick="closeGalleryOutside(event)">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2 id="gallery-title">ความทรงจำของเรา</h2>
+                <button class="btn-back" onclick="closeGallery()">← กลับ</button>
+            </div>
+            <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างขยายดูรูปทีละภาพเต็มจอ Lightbox (ไม่ต้องแก้) -->
+    <div id="lightbox-modal" class="lightbox-modal" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <img id="lightbox-img" src="" alt="Full View">
+    </div>
+
+    <!-- 8. ใส่ชื่อไฟล์เพลง (.mp3) -->
+    <audio id="bg-music" loop>
+        <source src="[ใส่ไฟล์เพลง.mp3]" type="audio/mpeg">
+    </audio>
+
+    <!-- ปุ่มแผ่นเสียงมุมขวาล่าง -->
+    <button id="music-btn" onclick="toggleMusic()" aria-label="เปิด/ปิดเพลง">
+        <div class="vinyl-disc">
+            <div class="vinyl-label"></div>
+        </div>
+        <div class="album-cover">
+            <!-- 9. ใส่ชื่อไฟล์รูปปกเพลง เช่น C.png -->
+            <img src="[ใส่รูปปกเพลง.png]" alt="Album Cover">
+        </div>
+    </button>
+
+    <script>
+        /* ==========================================
+           ตั้งค่าพื้นฐาน (แก้เฉพาะตรงนี้!)
+           ========================================== */
+        
+        // 10. ระดับความดังเพลง (0.0 ถึง 1.0 เช่น 0.15 = 15%, 0.5 = 50%)
+        const MUSIC_VOLUME = 0.15;
+
+        // 11. รายชื่อไฟล์รูปคู่ทั้งหมด (แสดงเมื่อกดรูปฝั่งซ้าย)
+        // เพิ่มหรือลดจำนวนได้ตามต้องการ โดยใส่ลูกน้ำ , คั่น
+        const couplePhotos = [
+            "[ใส่รูปคู่_1.jpg]",
+            "[ใส่รูปคู่_2.jpg]",
+            "[ใส่รูปคู่_3.jpg]",
+            "[ใส่รูปคู่_4.jpg]",
+            "[ใส่รูปคู่_5.jpg]"
+        ];
+
+        // 12. รายชื่อไฟล์รูปเดี่ยวทั้งหมด (แสดงเมื่อกดรูปฝั่งขวา)
+        // เพิ่มหรือลดจำนวนได้ตามต้องการ โดยใส่ลูกน้ำ , คั่น
+        const soloPhotos = [
+            "[ใส่รูปเดี่ยว_1.jpg]",
+            "[ใส่รูปเดี่ยว_2.jpg]",
+            "[ใส่รูปเดี่ยว_3.jpg]",
+            "[ใส่รูปเดี่ยว_4.jpg]",
+            "[ใส่รูปเดี่ยว_5.jpg]"
+        ];
+
+        /* ==========================================
+           ระบบการทำงานเบื้องหลัง (ไม่ต้องแก้ไข)
+           ========================================== */
+        const music = document.getElementById("bg-music");
+        const musicBtn = document.getElementById("music-btn");
+        const envelopeScreen = document.getElementById("envelope-screen");
+        const mainContent = document.getElementById("main-content");
+        const btnOpen = document.getElementById("btn-open");
+        const btnNo = document.getElementById("btn-no");
+
+        if (music) music.volume = MUSIC_VOLUME;
+
+        function openEnvelope() {
+            envelopeScreen.classList.add("hide");
+            mainContent.classList.add("show");
+            if (musicBtn) musicBtn.classList.add("show");
+            if (btnNo) btnNo.style.display = "none";
+
+            if (music) {
+                music.play().then(() => {
+                    musicBtn.classList.add("playing");
+                }).catch(() => {
+                    musicBtn.classList.remove("playing");
+                });
+            }
+        }
+
+        if (btnOpen) {
+            btnOpen.addEventListener("click", openEnvelope);
+        }
+
+        function toggleMusic() {
+            if (!music) return;
+            if (music.paused) {
+                music.play().then(() => {
+                    musicBtn.classList.add("playing");
+                }).catch(() => {});
+            } else {
+                music.pause();
+                musicBtn.classList.remove("playing");
+            }
+        }
+
+        let isDetached = false;
+        let baseX = 0;
+        let baseY = 0;
+
+        function moveNoButton(e) {
+            if (!btnNo) return;
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            if (!isDetached) {
+                const rect = btnNo.getBoundingClientRect();
+                baseX = rect.left;
+                baseY = rect.top;
+                document.body.appendChild(btnNo);
+                btnNo.style.position = "fixed";
+                btnNo.style.margin = "0";
+                btnNo.style.left = "0px";
+                btnNo.style.top = "0px";
+                btnNo.style.transform = `translate3d(${baseX}px, ${baseY}px, 0)`;
+                btnNo.offsetHeight;
+                isDetached = true;
+            }
+            const padding = 40;
+            const maxX = Math.max(padding, window.innerWidth - btnNo.offsetWidth - padding);
+            const maxY = Math.max(padding, window.innerHeight - btnNo.offsetHeight - padding);
+            const randomX = padding + Math.random() * (maxX - padding);
+            const randomY = padding + Math.random() * (maxY - padding);
+
+            requestAnimationFrame(() => {
+                btnNo.style.transform = `translate3d(${randomX}px, ${randomY}px, 0)`;
+            });
+        }
+
+        if (btnNo) {
+            btnNo.addEventListener("mouseenter", moveNoButton);
+            btnNo.addEventListener("mousedown", moveNoButton);
+            btnNo.addEventListener("click", moveNoButton);
+            btnNo.addEventListener("touchstart", moveNoButton, { passive: false });
+        }
+
+        const galleryModal = document.getElementById("gallery-modal");
+        const galleryTitle = document.getElementById("gallery-title");
+        const galleryGrid = document.getElementById("gallery-grid");
+
+        function openGallery(type) {
+            const list = type === "couple" ? couplePhotos : soloPhotos;
+            galleryTitle.textContent = type === "couple"
+                ? "รูปคู่ของเรา 💕"
+                : "รูปเดี่ยวในปีนี้ ✨";
+            galleryGrid.innerHTML = list.map(src => `
+                <div class="gallery-item" onclick="openLightbox('${src}')">
+                    <img src="${src}" alt="Memory">
+                </div>
+            `).join("");
+            galleryModal.classList.add("show");
+        }
+
+        function closeGallery() {
+            galleryModal.classList.remove("show");
+        }
+
+        function closeGalleryOutside(e) {
+            if (e.target === galleryModal) {
+                closeGallery();
+            }
+        }
+
+        const lightboxModal = document.getElementById("lightbox-modal");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightboxModal.classList.add("show");
+        }
+
+        function closeLightbox(e) {
+            if (!e || e.target === lightboxModal || e.target.classList.contains("lightbox-close")) {
+                lightboxModal.classList.remove("show");
+            }
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightboxModal.classList.contains("show")) {
+                lightboxModal.classList.remove("show");
+            }
+        });
+    </script>
+</body>
+</html>
